@@ -7,8 +7,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # instalacja zależności (clean install - te same wersje co w lockfile)
-RUN npm i
-# później zmień i -> ci
+RUN npm ci 
 
 # kopia kodu
 
@@ -20,6 +19,7 @@ COPY . .
 # budowa apk
 RUN npm run build
 
+###
 FROM nginx:stable-alpine
 
 # usunięcie strony domyślnej

@@ -4,9 +4,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: message-app-backend:prod
     volumes:
-      # mapowanie folderu aby sqlite i załączniki nie zniknęły po restarcie
-      - ./backend/data:/app/data
+      - backend_data:/app/data
     env_file:
       - ./.env
     expose:
@@ -20,6 +20,7 @@ services:
       dockerfile: Dockerfile
       args:
         - VITE_API_URL=${VITE_API_URL}
+    image: message-app-frontend:prod
     expose:
       - "80"
 
@@ -35,3 +36,6 @@ services:
     depends_on:
       - backend
       - frontend
+
+volumes:
+  backend_data:

@@ -4,14 +4,16 @@ import secrets
 import subprocess
 import sys
 
-def create_folders():
-    folders = ["backend/data", "nginx/certs"]
+def create_folders(mode):
+    folders = ["nginx/certs"]
+    if mode == "dev":
+        folders += ["backend/data"]
     for folder in folders:
         if not os.path.exists(folder):
             os.makedirs(folder)
             print("Created folder:", folder)
 
-def generate_env():
+def generate_env(mode):
     if os.path.exists(".env"):
         print(".env file already exists. Skipping.")
         return
@@ -19,18 +21,20 @@ def generate_env():
     secret_key = secrets.token_hex(32)
     totp_key = secrets.token_hex(32)
 
+    api_url = "https://localhost/api"
+
     env_content = f"""# --- Backend ---
 SESSION_SECRET_KEY={secret_key}
 TOTP_SECRET_KEY={totp_key}
 DATABASE_URL=sqlite:///./data/app.db
 
 # --- Frontend ---
-VITE_API_URL=https://localhost/api
+VITE_API_URL={api_url}
 """
     with open(".env", "w") as f:
         f.write(env_content)
     
-    print(".env file created.")
+    print(f".env file created for mode: {mode}.")
 
 def generate_certs():
     cert_dir = "nginx/certs"
@@ -59,9 +63,14 @@ def reset():
     print("Reset complete.")
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "reset":
+    args = sys.argv[1:]
+
+    if "reset" in args:
         reset()
-    else:
-        create_folders()
-        generate_env()
-        generate_certs()
+        sys.exit(0)
+
+    mode = "dev" if "dev" in args else "prod"
+
+    create_folders(mode)
+    generate_env(mode)
+    generate_certs()
