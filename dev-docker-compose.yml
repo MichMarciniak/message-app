@@ -3,11 +3,9 @@ services:
   backend:
     build:
       context: ./backend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
+    image: message-app-backend:dev
     volumes:
-      # mapowanie folderu aby sqlite i załączniki nie zniknęły po restarcie
-      - ./backend/data:/app/data
-      - ./backend/uploads:/app/uploads
       - ./backend:/app
     env_file:
       - ./.env
@@ -22,8 +20,8 @@ services:
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
-      target: builder
+      dockerfile: Dockerfile.dev
+    image: message-app-frontend:dev
     volumes:
       - ./frontend:/app
       - /app/node_modules
