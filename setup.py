@@ -73,4 +73,4 @@ if __name__ == "__main__":
 
     create_folders(mode)
     generate_env(mode)
-    generate_certs()
+    if mode == "prod": generate_certs()
