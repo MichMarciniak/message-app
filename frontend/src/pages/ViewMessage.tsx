@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router";
 import { useUser } from "../context/UserContext";
 import { messageService } from "../service/messageService";
 import type { Message } from "../types/message";
+import { API_CONFIG } from "../config/api";
 
 const { Title, Text, Paragraph } = Typography;
 
