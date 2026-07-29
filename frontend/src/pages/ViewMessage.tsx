@@ -23,7 +23,7 @@ function ViewMessage() {
         }
 
         try {
-            const response = await fetch(`/api/messages/${id}`);
+            const response = await fetch(`${API_CONFIG.BASE_URL}/messages/${id}`);
             if (!response.ok) {
 
                 return;

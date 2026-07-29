@@ -1,6 +1,7 @@
 import { Button, Flex, Input, List, message } from "antd";
 import { useState } from "react";
 import type { UserRecipient } from "../types/user";
+import { API_CONFIG } from "../config/api";
 
 interface SelectUsersProps {
     users: UserRecipient[];
@@ -28,7 +29,7 @@ function SelectUsers(props: SelectUsersProps) {
             return;
         }
         try {
-            const response = await fetch(`/api/users/search?username=${encodeURIComponent(cleanUsername)}`);
+            const response = await fetch(`${API_CONFIG.BASE_URL}/users/search?username=${encodeURIComponent(cleanUsername)}`);
             
             if (!response.ok) {
                 message.error("User not found");
