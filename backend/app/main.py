@@ -27,7 +27,7 @@ app.add_middleware(
     session_cookie="session",
     same_site="lax", # csrf
     max_age=3600, # 1 hour
-    https_only=True,
+    https_only=not settings.DEV_MODE,
 )
 
 app.state.limiter = limiter
