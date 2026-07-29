@@ -12,8 +12,8 @@ services:
     environment:
       - DEV_MODE=true
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-    expose:
-      - "8000"
+    ports:
+      - "8000:8000"
     restart: always
 
 
@@ -25,25 +25,9 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
-    env_file:
-      - ./.env
     environment:
       - CHOKIDAR_USEPOLLING=true
     command: npm run dev -- --host 0.0.0.0
-    expose:
-      - "5173"
-    restart: always
-
-  # reverse proxy
-  proxy:
-    image: nginx:stable-alpine
     ports:
-      - "80:80"
-      - "443:443" # https
-    volumes:
-      - ./nginx/nginx-dev.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx/certs:/etc/nginx/certs:ro
-    depends_on:
-      - backend
-      - frontend
+      - "5173:5173"
     restart: always
