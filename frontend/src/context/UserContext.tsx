@@ -58,7 +58,7 @@ export const UserProvider = ({children}: {children: React.ReactNode}) => {
         }
 
         try {
-            const response = await fetch('/api/users/me/keys', {
+            const response = await fetch(`${API_CONFIG.BASE_URL}/users/me/keys`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
