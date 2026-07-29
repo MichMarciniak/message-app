@@ -11,3 +11,10 @@ dev-backend:
 dev-all:
 	docker compose -f dev-docker-compose.yml up -d
 
+.PHONY: build-backend-test
+build-backend-test:
+	docker build -f backend/Dockerfile.dev -t message-app-backend-test ./backend
+
+.PHONY: test-backend
+test-backend:
+	docker run --rm message-app-backend-test pytest
