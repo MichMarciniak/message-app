@@ -37,3 +37,7 @@ app.include_router(user_router)
 app.include_router(totp_router)
 app.include_router(auth_router)
 app.include_router(mess_router)
+
+@app.get("/health")
+def health_check():
+    return "OK"
