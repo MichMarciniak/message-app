@@ -16,5 +16,5 @@ build-backend-test:
 	docker build -f backend/Dockerfile.dev -t message-app-backend-test ./backend
 
 .PHONY: test-backend
-test-backend:
+test-backend: build-backend-test
 	docker run --rm message-app-backend-test pytest
